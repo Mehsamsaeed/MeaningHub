@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct MeaningHubApp: App {
+    @StateObject private var container = AppContainer.bootstrap()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppRootView()
+                .environmentObject(container)
+                .environmentObject(container.coordinator)
+                .environmentObject(container.themeManager)
+                .preferredColorScheme(container.themeManager.colorScheme)
         }
     }
 }
